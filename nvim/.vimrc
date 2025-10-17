@@ -30,17 +30,6 @@ let g:netrw_banner = 0
 let g:netrw_liststyle = 3
 let g:netrw_browse_split = 4
 let g:netrw_winsize = 15
-"let g:netrw_altv = 0 " keep?
-"function! ToggleVexplore()
-"  for w in range(1, winnr('$')) " Check if netrw is already open in any window
-"    if getbufvar(winbufnr(w), '&filetype') ==# 'netrw'
-"      execute w . 'wincmd c'
-"      return
-"    endif
-"  endfor
-"  Vexplore " Open netrw
-"endfunction
-"nnoremap <Leader>e :call ToggleVexplore()<CR>
 nnoremap <Leader>e :Lexplore<CR>
 
 " Yank system clipboard & delete to null register "
@@ -57,7 +46,7 @@ nnoremap <leader>x :close <CR>
 nnoremap <leader>tn :tabnext <CR>
 nnoremap <leader>tp :tabprevious <CR>
 for i in range(1, 9)
-  execute 'noremap <Leader>' . i . ' :tabnext ' . i . '<CR>'
+  execute 'nnoremap <Leader>' . i . ' :tabnext ' . i . '<CR>'
 endfor
 
 " Better scroll & search movement "
