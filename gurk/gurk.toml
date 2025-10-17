@@ -1,0 +1,21 @@
+first_name_only = true
+show_receipts = true
+
+notifications = false
+bell = true
+
+colored_messages = true
+
+[user]
+display_name = "i"
+
+default_keybindings = true
+
+[keybindings]
+
+[keybindings.normal]
+alt-p = "toggle_channel_modal"
+ctrl-n = "select_channel next"
+ctrl-p = "select_channel previous"
+ctrl-k  = "select_message previous entry"
+ctrl-j  = "select_message next entry"
