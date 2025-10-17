@@ -1,0 +1,37 @@
+#!/bin/bash
+noglob # let pass urls without quotes
+
+if [[ "$2" == https://* ]]; then
+  DEST_PATH="$HOME/Desktop"
+  URL=$(echo "$2" | awk -F'?' '{print $1}') # ignore everything after '?tab=readme-ov-file#'
+  SELECTION_NAME=$(basename "$URL")
+  if [ ! -d "$DEST_PATH/$SELECTION_NAME" ]; then
+    git clone "$URL" "$DEST_PATH/$SELECTION_NAME"
+  fi
+  source $HOME/.config/tmux/scripts/session.sh $DEST_PATH/$SELECTION_NAME
+elif [ "$1" == "clone" ]; then
+  DEST_PATH="$HOME/Desktop"
+  USERNAME=$(git config --global -l | grep name | awk -F= '{print $2}')
+
+  REPOS="$(gh repo list "$USERNAME" -L 10000 --json url --jq '.[].url')"
+  NAMES=$(printf "%s\n" "$(basename ${REPOS[@]})") # prints in a list form just the names
+
+  SELECTION_NAME="$(printf "%s\n" "${NAMES[@]}" | fzf --color="bw")"
+  [[ ! $SELECTION_NAME ]] && exit 0
+  SELECTION_URL="$(printf "%s\n" "${REPOS[@]}" | grep $SELECTION_NAME)"
+
+  if [ ! -d "$DEST_PATH/$SELECTION_NAME" ]; then
+    git clone "$SELECTION_URL" "$DEST_PATH/$SELECTION_NAME"
+  fi
+
+  source $HOME/.config/tmux/scripts/session.sh $DEST_PATH/$SELECTION_NAME
+elif [[ "$1" == "pr" ]]; then
+  URL="$(echo $(git remote get-url origin) | sed 's/.\{4\}$//')"
+  CURRENT_BRANCH="$(git branch --show-current)"
+  open "$URL"/compare/main..."$CURRENT_BRANCH"?expand=1
+else
+  URL=$(git remote get-url origin)
+  if [ $? -eq 0 ]; then
+    open $URL
+  fi
+fi
