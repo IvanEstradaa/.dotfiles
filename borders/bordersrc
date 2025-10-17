@@ -1,0 +1,13 @@
+#!/bin/bash
+
+options=(
+  order=above # For square corners. See: https://github.com/FelixKratz/JankyBorders/issues/37
+	style=square
+	width=8.0
+	hidpi=off
+	active_color=0xff414550
+	inactive_color=0xff414550
+  blacklist="wezterm-gui"
+)
+
+borders "${options[@]}"
