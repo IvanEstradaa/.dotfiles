@@ -1,0 +1,62 @@
+#############
+# VARIABLES #
+#############
+export EDITOR='nvim'
+
+###########
+# ALIASES #
+###########
+alias ll='ls -la'
+alias vi='${EDITOR:-vi}'
+alias o='open'
+
+alias cd='z'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
+
+alias Git='lazygit'
+alias gcB='git checkout -B'
+alias gc='git checkout'
+alias gb='git branch'
+alias lazycommit='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
+
+# alias repo='noglob repo'
+alias airdrop='dropair'
+alias updatebin=$DOTFILES/bin/setup.sh
+
+###########
+# HISTORY #
+###########
+HISTFILE=$HOME/.zsh_history
+SAVEHIST=10000
+HISTSIZE=10000
+setopt HIST_IGNORE_SPACE
+setopt share_history
+setopt hist_expire_dups_first
+setopt hist_ignore_dups
+setopt hist_verify
+
+################
+# BINDING TYPE #
+################
+bindkey -e
+# If not emacs mode
+# bindkey "^f" autosuggest-accept
+# bindkey '^[f' forward-word
+# bindkey "^f" forward-char
+
+bindkey "^p" history-beginning-search-backward
+bindkey "^n" history-beginning-search-forward
+
+# Arrow movements
+# bindkey "^[[A" history-beginning-search-backward # UP
+# bindkey "^[[B" history-beginning-search-forward # DOWN
+# bindkey '^[[1;3D' backward-word # LEFT
+# bindkey '^[[1;3C' forward-word # RIGHT
+
+##############
+# COMPLETION #
+##############
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # not case sensitive
