@@ -1,0 +1,36 @@
+# Compiled Python files
+*.pyc
+
+# Folder view configuration files
+.DS_Store
+
+# Cache files
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# binaries
+bin/mcserver
+bin/swp
+bin/nextcloudFile
+
+# gurk
+gurk/sent
+
+# hammerspoon
+hammerspoon/nextcloudFile.lua
+
+# nchat everything but .conf
+nchat/*
+!nchat/*.conf
+
+# Nvim file
+nvim/lua/config/mine.lua
+nvim/nvim-pack-lock.json
+
+# yazi copied files
+yazi/*.toml-*
+
+# old configs
+old_configs/
