@@ -22,7 +22,6 @@ alias gc='git checkout'
 alias gb='git branch'
 alias lazycommit='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 
-# alias repo='noglob repo'
 alias airdrop='dropair'
 alias updatebin=$DOTFILES/bin/setup.sh
 

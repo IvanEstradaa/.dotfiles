@@ -1,5 +1,5 @@
 #!/bin/bash
-noglob # let pass urls without quotes
+noglob 2>/dev/null # let pass urls without quotes
 
 if [[ "$2" == https://* ]]; then
   DEST_PATH="$HOME/Desktop"
