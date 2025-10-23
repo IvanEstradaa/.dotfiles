@@ -228,7 +228,7 @@ alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Finder|Calendar|Reminders|Dis|Activi|Previ|Facetime|SecurityAgent|settings|Nextcloud|Shortcuts|OpenVPN|Notification|coreautha|osascript'
+if.app-name-regex-substring = 'Finder|Calendar|Reminders|Dis|Activi|Previ|Facetime|SecurityAgent|settings|Nextcloud|Shortcuts|OpenVPN|Notification|coreautha|osascript|launcher'
 run = 'layout floating'
 
 [[on-window-detected]]

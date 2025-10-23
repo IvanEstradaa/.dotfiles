@@ -15,7 +15,7 @@ default_keybindings = true
 
 [keybindings.normal]
 alt-p = "toggle_channel_modal"
-ctrl-n = "select_channel next"
-ctrl-p = "select_channel previous"
-ctrl-k  = "select_message previous entry"
-ctrl-j  = "select_message next entry"
+ctrl-j  = "select_channel next"
+ctrl-k  = "select_channel previous"
+ctrl-n  = "select_message next entry"
+ctrl-p  = "select_message previous entry"
