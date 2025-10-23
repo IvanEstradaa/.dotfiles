@@ -55,7 +55,7 @@ config.default_prog = {
 -- config.color_scheme = 'Sundried' -- First favorite
 --    config.color_scheme = 'X::Erosion (terminal.sexy)'
 -- config.color_scheme = 'Grayscale (dark) (terminal.sexy)' -- Default
-    config.color_scheme = 'Black Metal (Immortal) (base16)' -- Second favorite
+    -- config.color_scheme = 'Black Metal (Immortal) (base16)' -- Second favorite
 -- config.color_scheme = 'Gotham (Gogh)'
 --    config.color_scheme = 'Black Metal (Khold) (base16)'
 -- config.color_scheme = 'Hacktober'
@@ -65,6 +65,10 @@ config.default_prog = {
 
 
 -- config.colors = {}
+
+local theme = require("vague")
+config.colors = theme.colors()
+
 
 config.window_background_opacity = 0.7
 config.macos_window_background_blur = 10
