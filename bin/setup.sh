@@ -47,3 +47,5 @@ done
 # - keymaster bin: https://github.com/johnthethird/keymaster.git
 #   - Related QR code info: https://apple.stackexchange.com/questions/176119/how-to-access-the-wi-fi-password-through-terminal
 # - localsend bin: https://github.com/zpp0196/localsend-rs?tab=readme-ov-file
+#
+# - safari private search: https://apple.stackexchange.com/questions/416297/open-an-url-in-safari-with-private-browsing

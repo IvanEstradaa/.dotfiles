@@ -5,6 +5,8 @@ local function setup()
       ya.mgr_emit("sort", { "mtime", reverse = true, dir_first = false })
     elseif cwd:ends_with("Downloads") then
       ya.mgr_emit("sort", { "mtime", reverse = true, dir_first = false })
+    elseif cwd:ends_with("gurk/files") or cwd:ends_with("gurk/files/sent") then
+      ya.mgr_emit("sort", { "mtime", reverse = true, dir_first = false })
     else
       ya.mgr_emit("sort", { "alphabetical", reverse = false, dir_first = true })
     end

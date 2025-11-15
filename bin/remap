@@ -2,6 +2,11 @@
 
 # For remaping keys, see: https://hidutil-generator.netlify.app/
 
+# Function to disable any mapping
+disable_mapping() {
+	hidutil property --set '{"UserKeyMapping":[]}'
+}
+
 # Function to set original key mappings
 set_original_mapping() {
   hidutil property --set '{
@@ -52,17 +57,24 @@ set_new_mapping() {
 
 # Function to check the current mapping and switch accordingly
 toggle_mapping() {
-  currentMapping=$(hidutil property --get "UserKeyMapping" | grep "30064771083")  # 0x70000000B is the key code for 'h'
+  local currentMapping=$(hidutil property --get "UserKeyMapping" | grep "30064771183")  # 0x70000006F is the key code for 'F20'
+	if [[ ! -n $currentMapping ]]; then
+		echo "No mapping setup, setting to original mapping..."
+		set_original_mapping
+	else
+		local currentMapping=$(hidutil property --get "UserKeyMapping" | grep "30064771083")  # 0x70000000B is the key code for 'h'
 
-  if [ -n "$currentMapping" ]; then
-    # If the pattern exists, switch to the original mapping
-    echo "Switching to original mapping..."
-    set_original_mapping
-  else
-    # If the pattern doesn't exist, switch to the new mapping
-    echo "Switching to new mapping..."
-    set_new_mapping
-  fi
+		if [ -n "$currentMapping" ]; then
+			# If the pattern exists, switch to the original mapping
+			echo "Switching to original mapping..."
+			set_original_mapping
+		else
+			# If the pattern doesn't exist, switch to the new mapping
+			echo "Switching to new mapping..."
+			set_new_mapping
+		fi
+	fi
+
 }
 
 # Main logic based on the argument provided
@@ -77,8 +89,12 @@ elif [ "$1" == "new" ]; then
   # Parameter is 'new', set to new mapping
   echo "Setting new mapping..."
   set_new_mapping
+elif [ "$1" == "null" ]; then
+  # Parameter is 'null', disable any mapping
+  echo "Disable mapping..."
+	disable_mapping
 else
   # Invalid parameter
-  echo "Invalid parameter. Usage: remap [original|new]"
+  echo "Invalid parameter. Usage: remap [original|new|null]"
   exit 1
 fi

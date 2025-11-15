@@ -1,23 +1,30 @@
 #!/bin/bash
 
-APPS=(
-  "AeroSpace"
-  "WezTerm"
-  "OpenVPN Connect" # close window
-  "Raycast" # hide
-  "Nextcloud"
-  "AlDente"
-  "Hammerspoon"
-)
+(
+	APPS=(
+		"Hammerspoon"
+		"WezTerm"
+		"Raycast" # hide
+		"Nextcloud"
+		"AlDente"
+	)
 
-for app in "${APPS[@]}"; do
-  open -a "$app"
-done
+	for app in "${APPS[@]}"; do
+		open -a "$app"
+	done
 
-sleep 3
+	sleep 4
 
-hs -c "boot()" 
+	# openvpn in background
+	"/Applications/OpenVPN Connect/OpenVPN Connect.app/Contents/MacOS/OpenVPN Connect" --minimize
+
+	hs -c "boot()"
+) &
+
+sleep 0.5
 
 # Terminate itself
-(osascript -e 'tell application "Terminal" to close (every window whose name contains "boot.command")') &
-killall Terminal &> /dev/null # Optional
+(
+	osascript -e 'tell application "Terminal" to close (every window whose name contains "boot.command")'
+	pkill -f Terminal &> /dev/null # Optional
+) &
