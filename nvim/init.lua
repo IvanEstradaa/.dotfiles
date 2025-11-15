@@ -5,40 +5,53 @@ vim.pack.add({
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/L3MON4D3/LuaSnip" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
-	{ src = "https://github.com/Saghen/blink.cmp",             version = vim.version.range('1.0') },
+	{ src = "https://github.com/Saghen/blink.cmp",               version = vim.version.range('1.0') },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" }, -- dep
-	-- { src = "https://github.com/nvim-treesitter/nvim-treesitter" }, -- dep
-	{ src = "https://github.com/vague2k/vague.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/mikavilpas/yazi.nvim" },
+	{ src = "https://github.com/vague2k/vague.nvim" },
 	-- { src = "https://github.com/aznhe21/actions-preview.nvim" },
 	-- { src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },
 	-- { src = "https://github.com/LinArcX/telescope-env.nvim" },
+	{ src = "https://github.com/lervag/vimtex" },
+})
+
+vim.g.vimtex_view_method = "zathura"
+vim.g.maplocalleader = ","
+-- vim.o.foldmethod = "expr"
+vim.o.foldexpr = "vimtex#fold#level(v:lnum)"
+vim.o.foldtext = "vimtex#fold#text()"
+vim.o.foldlevel = 2
+
+vim.lsp.enable({
+	"lua_ls", "bashls", "basedpyright", "texlab", "marksman",
+})
+vim.diagnostic.config({
+	-- virtual_text = true,
+	-- virtual_lines = { current_line = true, }
 })
 
 require("luasnip.loaders.from_vscode").lazy_load()
 require("blink.cmp").setup({
 	signature = { enabled = true, },
 	completion = {
-		documentation = { auto_show = true },
+		documentation = { auto_show = true, },
 	},
 })
 
-vim.diagnostic.config({
-	virtual_lines = true,
+require "nvim-treesitter.configs".setup({
+	ensure_installed = { "lua", "vim", "vimdoc", "markdown", "markdown_inline", "bash", "python", },
+	highlight = {
+		enable = true,
+		disable = { "latex", },
+	},
 })
-vim.lsp.enable({
-	"lua_ls",
-	"bashls",
-	'basedpyright',
-})
-
-vim.cmd.colorscheme("vague")
 
 local telescope = require("telescope")
 telescope.setup({
 	defaults = {
-		path_display = { 'smart' },
+		path_display = { 'smart', },
 	}
 })
 -- telescope.load_extension("ui-select")
@@ -48,6 +61,8 @@ require('yazi').setup({
 	yazi_floating_window_border = 'none',
 	yazi_floating_window_winblend = 0,
 })
+
+vim.cmd.colorscheme("vague")
 
 local map = vim.keymap.set
 map({ "n" }, "<leader>e", ":Yazi toggle<CR>")

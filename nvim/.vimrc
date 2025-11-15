@@ -2,23 +2,23 @@
 nnoremap Y y$
 set incsearch
 set hlsearch
-"""""""""""""""""""
 
 " Transparent bg SourcePost
-autocmd VimEnter * highlight Normal ctermbg=NONE guibg=NONE
-			\ | highlight LineNr     ctermbg=NONE guibg=NONE
-			\ | highlight SignColumn ctermbg=NONE guibg=NONE
+"autocmd VimEnter * highlight Normal ctermbg=NONE guibg=NONE
+"			\ | highlight LineNr     ctermbg=NONE guibg=NONE
+"			\ | highlight SignColumn ctermbg=NONE guibg=NONE
 
 set number
 set relativenumber
 set tabstop=2
 set shiftwidth=2
+set smartindent
 set showtabline=2
 set signcolumn=yes
 set nowrap
 set ignorecase
-set smartindent
 set termguicolors
+set noswapfile
 set undofile
 set splitright
 set splitbelow
@@ -36,13 +36,15 @@ nnoremap <Leader>e :Lexplore<CR>
 noremap <leader>y "+y
 noremap <leader>d "_d
 
+noremap <Esc> :nohl<CR>
+
 " Move selected lines "
 vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
 
 " Tabs "
 nnoremap <leader>tt :tabnew <CR>
-nnoremap <leader>x :close <CR>
+nnoremap <leader>x :bd <CR>
 nnoremap <leader>tn :tabnext <CR>
 nnoremap <leader>tp :tabprevious <CR>
 for i in range(1, 9)
