@@ -1,0 +1,52 @@
+#!/bin/bash
+
+if pgrep Hammerspoon; then
+	while ! hs -c "initMenuBar()" >/dev/null
+	do
+		echo "Not yet hs"
+		sleep 1
+	done
+	remap original
+	(
+		while pgrep Hammerspoon >/dev/null
+		do
+			hs -c "updateMenuBar()"
+			sleep 15
+		done
+		remap null
+		echo "Hammerspoon closed, aborting..." && exit 1
+	) &! 2>/dev/null
+	BAR_PID=$!
+	echo "The PID for the background process is $BAR_PID"
+
+	ZPROFILE_PATH="$HOME/.zprofile"
+	if [[ -f "$ZPROFILE_PATH" ]]; then
+		VARIABLE="export HS_BAR"
+
+		CURRENT="$(grep -n "$VARIABLE" "$ZPROFILE_PATH")"
+
+		if [[ ! "$CURRENT" == "" ]]; then
+			echo "Variable found in $ZPROFILE_PATH Checking its current value..."
+			VALUE=$(echo $CURRENT | awk -F'=' '{print $2}')
+
+			if [[ ! "$VALUE" == "$BAR_PID" ]]; then
+				echo "PID is not the same. Killing old process and changing its value..."
+				kill $VALUE
+				LINE_NUM="$(echo $CURRENT | cut -c1)"
+				sed "${LINE_NUM}s/.*/${VARIABLE}=$BAR_PID/" "$ZPROFILE_PATH" > $ZPROFILE_PATH.bak && mv $ZPROFILE_PATH.bak $ZPROFILE_PATH
+			else
+				echo "PID value is the same. No changes needed."
+			fi
+		else
+			echo "Variable not found. Appending it to $ZPROFILE_PATH..."
+			echo "$VARIABLE=$BAR_PID" >> $ZPROFILE_PATH
+		fi
+		echo "Updated PID for Hammerspoon menu bar"
+	else
+		echo "File not found. Creating $ZPROFILE_PATH and appending PID value to it..."
+		echo "$VARIABLE=$BAR_PID" >> $ZPROFILE_PATH
+	fi
+else
+	echo "Error. Hammerspoon not open, please launch it."
+	exit 1
+fi

@@ -12,21 +12,21 @@ Icon?
 
 # binaries
 bin/mcserver
-bin/swp
 bin/nextcloudFile
+bin/swp
 
 # gurk
 gurk/sent
 
 # hammerspoon
 hammerspoon/nextcloudFile.lua
+hammerspoon/Spoons/EmmyLua.spoon
 
 # nchat everything but .conf
 nchat/*
 !nchat/*.conf
 
-# Nvim file
-nvim/lua/config/mine.lua
+# Nvim
 nvim/nvim-pack-lock.json
 
 # yazi copied files
