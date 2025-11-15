@@ -3,10 +3,10 @@
 MacOS dotfiles. 
 
 ## Installation
-**Beware** that the following installation methods are intended to **modify** and **overwrite** macOS behavior and other of your configurations.
-If you are only interested in setting up certain _configs_, checkout [these](https://github.com/IvanEstradaa/.dotfiles?tab=readme-ov-file#setup-certain-config) instructions.
+**Beware** that the following installation methods are intended to **modify** and **overwrite** macOS behavior and other configurations.
+If you are only interested in setting up certain _configs_, checkout [these](#setup-certain-config) instructions.
 
-If you later **change** `.dotfiles` directory location/name. **Update** `DOTFILES` environment variable inside `~/.zprofile` .
+**Note:** If you later **modify** `.dotfiles` location/name. **Update** `DOTFILES` environment variable inside `~/.zprofile` .
 
 ### Quick Install
 **Before continuing**. Note that default path for `.dotfiles` will be under `~/.dotfiles` .
@@ -24,7 +24,7 @@ sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/IvanEstradaa/.
 
 
 ### Manual Install
-Clone `.dotfiles` repository into desired directory, default `$HOME` directory. And cd into it.
+Clone `.dotfiles` repository into desired directory (default: `$HOME` directory). And cd into it.
 ```bash
 git clone https://github.com/IvanEstradaa/.dotfiles.git ~/.dotfiles && cd ~/.dotfiles
 ```
