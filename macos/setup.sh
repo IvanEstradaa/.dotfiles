@@ -62,11 +62,8 @@ defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false #
 # sudo rm -rf /System/Library/CoreServices/DefaultDesktop.jpg
 # sudo ln -s ~/Repositories/dotfiles/wallpaper/DefaultDesktop.jpg /System/Library/CoreServices/DefaultDesktop.jpg
 
-# For some reason, you need the literal path to the wallpaper img
-# We save the path
-PATH_TO_WALLPAPER="$(pwd)/wallpaper/Wallpaper6.jpg"
 # Set the wallpaper using the literal path of the img
-osascript -e 'tell application "Finder" to set desktop picture to POSIX file "'"$PATH_TO_WALLPAPER"'"'
+# osascript -e 'tell application "Finder" to set desktop picture to POSIX file "'"$PATH_TO_WALLPAPER"'"'
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
@@ -182,17 +179,17 @@ nightlight schedule 3:33 3:32 # "All" the day
 nightlight on
 
 # Set custom resolution (MacOS "More Space" default res). brew install displayplacer
-DISPLAY_INFO=$(displayplacer list)
+DISPLAY_INFO="$(displayplacer list)"
 
 # Extract Persistent screen id and check if its from MacBook built in screen
-DISPLAY_ID=$(echo "$DISPLAY_INFO" | awk '
+DISPLAY_ID="$(echo "$DISPLAY_INFO" | awk '
   /Persistent screen id:/ { id=$NF } 
   /Type: MacBook built in screen/ { if (id) print id; exit }
-')
+')"
 
-if [[ ! $DISPLAY_ID == "" ]]; then # Ensure that we are modifying MacBook built in screen
+if [[ ! "$DISPLAY_ID" == "" ]]; then # Ensure that we are modifying MacBook built in screen
   # Get the max stable resolution mode where hz:120 and scaling:on ("More Space" macOS default)
-  DISPLAY_MODE=$(echo "$DISPLAY_INFO" | grep -i 'hz:120' | grep -i 'scaling:on' | awk '{print $2}' | sed 's/://g' | sort -n | tail -n 1)
+  DISPLAY_MODE="$(echo "$DISPLAY_INFO" | grep -i 'hz:120' | grep -i 'scaling:on' | awk '{print $2}' | sed 's/://g' | sort -n | tail -n 1)"
   # Apply the resolution to the built-in screen using displayplacer command
   displayplacer "id:$DISPLAY_ID mode:$DISPLAY_MODE"
 else

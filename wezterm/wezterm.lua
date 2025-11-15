@@ -35,7 +35,7 @@ config.default_prog = {
   "-c",
   [[
     if command -v tmux > /dev/null 2>&1; then
-      tmux attach || tmux
+      tmux attach || tmux new-session "fastfetch; exec $SHELL"
     else
       exec zsh
     fi
@@ -69,9 +69,8 @@ config.default_prog = {
 local theme = require("vague")
 config.colors = theme.colors()
 
-
-config.window_background_opacity = 0.7
-config.macos_window_background_blur = 10
+-- config.window_background_opacity = 0.7
+-- config.macos_window_background_blur = 10
 
 -- Function to get the current desktop wallpaper path 
 -- function get_current_wallpaper()

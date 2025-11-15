@@ -22,6 +22,9 @@ alias gc='git checkout'
 alias gb='git branch'
 alias lazycommit='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 
+alias batcycle='echo $(system_profiler SPPowerDataType | grep "Cycle Count")' # https://apple.stackexchange.com/questions/116429/using-bash-terminal-to-get-number-of-battery-recharge-cycles
+alias repo='noglob repo' # accept inputs without "
+
 alias airdrop='dropair'
 alias updatebin=$DOTFILES/bin/setup.sh
 

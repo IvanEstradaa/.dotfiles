@@ -6,7 +6,7 @@ local M = {}
 function M.colors()
 	return {
 		foreground = "#cdcdcd",
-		-- background = "#141415",
+		background = "#141415",
 
 		cursor_bg = "#cdcdcd",
 		cursor_fg = "#141415",

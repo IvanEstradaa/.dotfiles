@@ -7,7 +7,7 @@ bell = true
 colored_messages = true
 
 [user]
-display_name = "i"
+display_name = "~"
 
 default_keybindings = true
 
