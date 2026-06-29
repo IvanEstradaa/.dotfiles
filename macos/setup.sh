@@ -114,8 +114,8 @@ defaults write -g InitialKeyRepeat -int 20
 #sudo defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bool true
 
 # Set the timezone; see `sudo systemsetup -listtimezones` for other values
-timezone=$(curl -s ipinfo.io | grep -o '"timezone": "[^"]*"' | awk -F: '{print $2}' | tr -d ' "') # fetch your timezone once
-sudo systemsetup -settimezone "$timezone" &> /dev/null
+# timezone=$(curl -s ipinfo.io | grep -o '"timezone": "[^"]*"' | awk -F: '{print $2}' | tr -d ' "') # fetch your timezone once
+sudo systemsetup -settimezone "$(curl -s ipinfo.io/timezone)" &> /dev/null
 
 # Stop iTunes from responding to the keyboard media keys
 launchctl unload -w /System/Library/LaunchAgents/com.apple.rcd.plist 2> /dev/null
@@ -188,8 +188,17 @@ DISPLAY_ID="$(echo "$DISPLAY_INFO" | awk '
 ')"
 
 if [[ ! "$DISPLAY_ID" == "" ]]; then # Ensure that we are modifying MacBook built in screen
-  # Get the max stable resolution mode where hz:120 and scaling:on ("More Space" macOS default)
-  DISPLAY_MODE="$(echo "$DISPLAY_INFO" | grep -i 'hz:120' | grep -i 'scaling:on' | awk '{print $2}' | sed 's/://g' | sort -n | tail -n 1)"
+	MAX_HZ="$(echo "$DISPLAY_INFO" | grep -i 'scaling:on' | awk '{print $4}' | sed 's/hz://g' | sort -n | tail -n 1)"
+  # Get the max stable resolution mode where hz and res are the max values available and scaling:on (This is equal to "More Space" macOS default screen res)
+	DISPLAY_MODE="$(echo "$DISPLAY_INFO" | sed '$d' | grep -i "hz:$MAX_HZ" | grep -i 'scaling:on' | \
+		awk '{
+			# Strip the "res:" part
+			sub(/res:/, "", $3);
+			split($3, res, "x");
+			area = res[1] * res[2];
+			print $1, $2, area; # print: mode x: xxxxx
+		}' | sort -t ' ' -k 3 -n | tail -n 1 | awk '{print $2}' | sed 's/://g'
+	)"
   # Apply the resolution to the built-in screen using displayplacer command
   displayplacer "id:$DISPLAY_ID mode:$DISPLAY_MODE"
 else
