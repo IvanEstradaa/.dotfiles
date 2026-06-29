@@ -1,7 +1,7 @@
 #!/bin/bash
 
 DIRS=(
-    "$HOME"
+    #"$HOME"
     "$HOME/Desktop"
     "$HOME/Downloads"
 )
@@ -9,7 +9,7 @@ DIRS=(
 if [[ $# -eq 1 ]]; then
   selected=$1
 else
-  selected=$(fd . "${DIRS[@]}" --type=dir --max-depth=1 --full-path --base-directory $HOME --hidden \
+  selected=$(fd . "${DIRS[@]}" --type=dir --follow --max-depth=1 --full-path --base-directory $HOME --hidden \
     | sed "s|^$HOME/||" \
     | fzf --margin 10% --color="bw")
 
@@ -20,7 +20,7 @@ fi
 
 selected_name=$(basename "$selected" | tr . _)
 
-if ! tmux has-session -t "$selected_name" 2>/dev/null; then
+if ! tmux ls | grep -q "^$selected_name:"; then
   tmux new-session -ds "$selected_name" -c "$selected"
 fi
 
