@@ -33,9 +33,6 @@ rm -f ~/.zcompdump; compinit
 echo "Adding node to PATH..."
 echo 'export PATH="/opt/homebrew/opt/node@22/bin:$PATH"' >> ~/.zshrc
 
-echo "Adding gnu-sed to PATH..."
-echo 'export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"' >> ~/.zshrc
-
 echo "Adding fzf to zsh..."
 echo 'eval "$(fzf --zsh)"' >> ~/.zshrc
 
