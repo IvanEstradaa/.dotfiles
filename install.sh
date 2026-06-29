@@ -55,7 +55,7 @@ else
   ln -s "$DOTFILES" "$HOME/Desktop"
   clear
 
-  echo "Press any key to continue with macOS setup (or Ctrl+C to cancel)... 30s remaining..."
-  read -t 30 -n 1 -s || echo "Timeout reached. Proceeding with macOS setup."
+	echo "Press RETURN key to continue with macOS setup (or Ctrl+C to cancel)... 30s remaining..."
+	read -t 30 -n 1 || echo "Timeout reached. Proceeding with macOS setup."
   sudo source "$DOTFILES/macos/setup.sh"
 fi

@@ -6,7 +6,7 @@ MacOS dotfiles.
 **Beware** that the following installation methods are intended to **modify** and **overwrite** macOS behavior and other configurations.
 If you are only interested in setting up certain _configs_, checkout [these](#setup-certain-config) instructions.
 
-**Note:** If you later **modify** `.dotfiles` location/name. **Update** `DOTFILES` environment variable inside `~/.zprofile` .
+**Note:** If you later **modify** `.dotfiles` location/name. **Update** `DOTFILES` environment variable inside `~/.zprofile`
 
 ### Quick Install
 **Before continuing**. Note that default path for `.dotfiles` will be under `~/.dotfiles` .
