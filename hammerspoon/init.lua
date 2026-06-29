@@ -17,14 +17,23 @@ safeRequire("nextcloudFile") --
 
 os.execute("/usr/local/bin/hammerspoond &") -- using os instead of hs: https://github.com/Hammerspoon/hammerspoon/issues/841#issuecomment-198421292
 
+
+function checkFinder()
+	local finder = hs.application.find("Finder")
+	local wcount = finder:allWindows()
+	if #wcount == 0 then
+		finder:kill()
+	end
+end
+
 -- Start apps and close finder, run only once
 function boot()
 	hs.application.find("Raycast"):hide()
 
-	hs.application.launchOrFocus("OpenVPN Connect")
-	hs.timer.usleep(1000000) -- wait 1 second
-	hs.eventtap.keyStroke({}, "SPACE")
-	hs.eventtap.keyStroke({ "cmd" }, "W")
+	-- hs.application.launchOrFocus("OpenVPN Connect")
+	-- hs.timer.usleep(1000000) -- wait 1 second
+	-- hs.eventtap.keyStroke({}, "SPACE")
+	-- hs.eventtap.keyStroke({ "cmd" }, "W")
 
 	local finder = hs.application.find("Finder")
 	if not finder then

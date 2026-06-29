@@ -12,7 +12,7 @@ function updateMenuBar()
 	bar[3] = {
 		type = "text",
 		text = currentTime,                                          -- The text you want to display
-		textSize = 18,                                               -- Font size
+		textSize = 17,                                               -- Font size
 		textColor = { red = 1, green = 1, blue = 1, alpha = 1 },     -- Text color (white)
 		textAlignment = "center",
 		frame = { x = screen.w / 78 * 72, y = 21.5 / 2, w = 140, h = 43 }, -- Position and size of the text box

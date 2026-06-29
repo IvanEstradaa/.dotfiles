@@ -30,6 +30,8 @@ subLayer["O"] = {
 	["F"] = { app = "LibreOffice" },
 	["I"] = { app = "Safari" },
 	["D"] = { app = "Dorion" },
+	["G"] = { app = "'Google Chrome'" },
+	["Z"] = { app = "FileZilla" },
 }
 
 subLayer["R"] = {
@@ -56,10 +58,6 @@ subLayer["S"] = {
 	-- ["Q"] = {url = "raycast://extensions/mattisssa/spotify-player/queue"},
 	["SPACE"] = { execute = "spotify_player playback play-pause" },
 	-- ["N"] = {url = "raycast://extensions/mattisssa/spotify-player/nowPlaying"},
-}
-
-subLayer["P"] = {
-	["M"] = { execute = "source $HOME/.config/tmux/scripts/program.sh silent mcserver mcserver launch" }, -- Better handler if various instances
 }
 
 subLayer["T"] = {
@@ -91,6 +89,10 @@ subLayer["W"] = {
 subLayer["M"] = {
 	["Q"] = { quit = "Quit hammerspoon" },
 	["R"] = { reload = "Reload hammerspoon config" },
+	["1"] = { execute = "source $HOME/.config/tmux/scripts/program.sh silent mcserver mcserver launch 0" }, -- Better handler if various instances
+	["2"] = { execute = "source $HOME/.config/tmux/scripts/program.sh silent mcserver mcserver launch 1" },
+	["3"] = { execute = "source $HOME/.config/tmux/scripts/program.sh silent mcserver mcserver launch 2" },
+	["4"] = { execute = "source $HOME/.config/tmux/scripts/program.sh silent mcserver mcserver launch 3" },
 }
 
 -- subLayer["E"] = {

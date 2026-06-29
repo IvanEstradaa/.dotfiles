@@ -11,6 +11,7 @@ if pgrep Hammerspoon; then
 		while pgrep Hammerspoon >/dev/null
 		do
 			hs -c "updateMenuBar()"
+			hs -c "checkFinder()"
 			sleep 15
 		done
 		remap null
