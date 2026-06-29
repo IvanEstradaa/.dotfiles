@@ -3,10 +3,11 @@
 (
 	APPS=(
 		"Hammerspoon"
-		"WezTerm"
+		"OpenVPN Connect" # close window
 		"Raycast" # hide
 		"Nextcloud"
 		"AlDente"
+		"WezTerm"
 	)
 
 	for app in "${APPS[@]}"; do

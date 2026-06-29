@@ -5,10 +5,27 @@ if [[ "$2" == https://* ]]; then
   DEST_PATH="$HOME/Desktop"
   URL=$(echo "$2" | awk -F'?' '{print $1}') # ignore everything after '?tab=readme-ov-file#'
   SELECTION_NAME=$(basename "$URL")
+
   if [ ! -d "$DEST_PATH/$SELECTION_NAME" ]; then
     git clone "$URL" "$DEST_PATH/$SELECTION_NAME"
   fi
+
   source $HOME/.config/tmux/scripts/session.sh $DEST_PATH/$SELECTION_NAME
+elif [ "$1" == "new" ]; then
+  DEST_PATH="$HOME/Desktop"
+	REPO_NAME="$2"
+
+	if [ ! "$2" ]; then
+		read -p "Enter new project repository name: " REPO_NAME
+		REPO_NAME="$REPO_NAME"
+	fi
+
+	REPO_NAME="$(echo "$REPO_NAME" | tr ' ' '_')"
+
+	mkdir -p "$DEST_PATH/$REPO_NAME"
+
+  source $HOME/.config/tmux/scripts/session.sh "$DEST_PATH/$REPO_NAME"
+	tmux send-keys -t "$REPO_NAME" "git init" C-m C-l
 elif [ "$1" == "clone" ]; then
   DEST_PATH="$HOME/Desktop"
   USERNAME=$(git config --global -l | grep name | awk -F= '{print $2}')
@@ -26,9 +43,10 @@ elif [ "$1" == "clone" ]; then
 
   source $HOME/.config/tmux/scripts/session.sh $DEST_PATH/$SELECTION_NAME
 elif [[ "$1" == "pr" ]]; then
-  URL="$(echo $(git remote get-url origin) | sed 's/.\{4\}$//')"
+	URL="$(echo $(git remote get-url origin) | sed 's/\.git$//')"
+	HEAD_BRANCH="$(git remote show origin | grep 'HEAD branch' | cut -d' ' -f5)"
   CURRENT_BRANCH="$(git branch --show-current)"
-  open "$URL"/compare/main..."$CURRENT_BRANCH"?expand=1
+  open "$URL"/compare/"$HEAD_BRANCH"..."$CURRENT_BRANCH"?expand=1
 else
   URL=$(git remote get-url origin)
   if [ $? -eq 0 ]; then
