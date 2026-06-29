@@ -7,9 +7,9 @@
 }
 
 /*hide navigation bar when it is not focused; use Ctrl+L to get focus */
-#main-window:not([customizing]) #navigator-toolbox:not(:focus-within):not(:hover) {
-    margin-top: -40px;
-}
-#navigator-toolbox {
-    transition: 0.2s margin-top ease-out;
-}
+/* #main-window:not([customizing]) #navigator-toolbox:not(:focus-within):not(:hover) { */
+/*     margin-top: -50px; */
+/* } */
+/* #navigator-toolbox { */
+/*     transition: 0.2s margin-top ease-out; */
+/* } */

@@ -1,18 +1,14 @@
 #!/bin/bash
 
-# Reinstall librewolf with --no-quarantine to remove the flags that indicate the app is damaged
-brew reinstall librewolf --no-quarantine
+# Remove the flags that indicate LibreWolf app is damaged
+xattr -d com.apple.quarantine /Applications/LibreWolf.app
 
 
 ########################################
 # Set the default browser to LibreWolf #
 ########################################
-until pgrep LibreWolf # wait until is open
-do
-  open -a "LibreWolf" --new --args -setDefaultBrowser
-  # Chromium-based browsers: open -a "Google Chrome" --new --args --make-default-browser
-  sleep 3
-done
+open -a "LibreWolf" --new --args -setDefaultBrowser
+# Chromium-based browsers: open -a "Google Chrome" --new --args --make-default-browser
 
 # Run the following osascript script to accept the default browser prompt:
 # osascript <<EOF
@@ -31,7 +27,7 @@ pkill -f "LibreWolf" # close librewolf instance
 
 
 ##############################################################
-# Symlink chrome directory in the LibreWolf Profile directoy #
+# Symlink chrome directory into LibreWolf's Profile directoy #
 ##############################################################
 BROWSER_PATH="$HOME/Library/Application Support/librewolf"
 
@@ -45,7 +41,8 @@ source "$DOTFILES"/bootstrap.sh UPDATE "chrome" "$PROFILE_PATH/chrome" # we syml
 ###################################################################  
 # Set toolkit.legacyUserProfileCustomizations.stylesheets to true #
 # Set browser.sessionstore.restore_pinned_tabs_on_demand to true  #
-# Set browser.startup.homepage to Sidebery snapshot page url      #
+# Set browser.toolbars.bookmarks.visibility to "never"					  #
+# Set browser.warnOnQuitShortcut to false												  #
 ###################################################################
 update_setting() {
 	# Check if prefs.js exists
@@ -81,7 +78,40 @@ update_setting() {
 }
 update_setting "toolkit.legacyUserProfileCustomizations.stylesheets" "true"
 update_setting "browser.sessionstore.restore_pinned_tabs_on_demand" "true"
-update_setting "browser.startup.homepage" "\"moz-extension://e4ebaa6a-266b-4124-8edc-a2d7d0f7322e/page.setup/setup.html#snapshots\"" # We need double quotes for this value
+update_setting "browser.toolbars.bookmarks.visibility" "\"never\""
+update_setting "browser.warnOnQuitShortcut" "false"
+
+
+###################################
+# Remove sidebar.revamp 					#
+# Remove browser.tabs.warnOnClose #
+# Remove browser.startup.page 		#
+###################################
+remove_setting() {
+	# Check if prefs.js exists
+	if [[ -f "$PROFILE_PATH/prefs.js" ]]; then
+		local SETTING="$1"   # e.g. "toolkit.legacyUserProfileCustomizations.stylesheets"
+
+		# Does the setting exist?
+		if grep -q "$SETTING" "$PROFILE_PATH/prefs.js"; then
+			echo "$SETTING found. Deleting it..."
+
+			# Delete the entire matching line
+			sed "/user_pref(\"${SETTING}\",/d" "$PROFILE_PATH/prefs.js" > "$PROFILE_PATH/prefs.js.bak" \
+				&& mv "$PROFILE_PATH/prefs.js.bak" "$PROFILE_PATH/prefs.js"
+
+			echo "Deleted."
+		else
+			echo "$SETTING not found. No changes made."
+		fi
+	else
+		echo "Error: prefs.js file not found at $PROFILE_PATH/prefs.js"
+		exit 1
+	fi
+}
+remove_setting "sidebar.revamp" # hide sidebar
+remove_setting "browser.tabs.warnOnClose"
+remove_setting "browser.startup.page" # Disable opening previous windows and tabs
 
 
 #####################
@@ -161,6 +191,8 @@ EXTENSIONS=(
 	"https://addons.mozilla.org/firefox/downloads/file/4515369/consent_o_matic-1.1.5.xpi"
 	"https://addons.mozilla.org/firefox/downloads/file/4488139/darkreader-4.9.106.xpi"
 	"https://addons.mozilla.org/firefox/downloads/file/4522826/libredirect-3.2.0.xpi"
+	"https://addons.mozilla.org/firefox/downloads/file/4650561/localcdn_fork_of_decentraleyes-2.6.83.xpi"
+  #"https://addons.mozilla.org/firefox/downloads/file/4700632/privacy_badger17-2026.2.20.xpi"
 	"https://addons.mozilla.org/firefox/downloads/file/4442132/sidebery-5.3.3.xpi"
 	"https://addons.mozilla.org/firefox/downloads/file/4492375/ublock_origin-1.64.0.xpi"
 )
@@ -169,3 +201,17 @@ EXTENSIONS=(
 for extension in "${EXTENSIONS[@]}"; do
 	install_extension "$extension"
 done
+
+
+###################################################
+# Miscelaneous: 																	#
+# Set startup homepage to sidebery snapshots page #
+###################################################
+open -a "LibreWolf" && sleep 1 && pkill -f "LibreWolf" # Update librewolf's prefs.json with fresh installed extensions
+
+# Hardcoded. Lookup for Sidebery's web extension uuid
+SIDEBERY_UUID="$(sed -n 's/.*extensions.webextensions.uuids", "\(.*\)");/\1/p' $PROFILE_PATH/prefs.js \
+	| sed 's/\\"/"/g' \
+	| jq -r '."{3c078156-979c-498b-8990-85f7987dd929}"')" # We pass the extension ID
+
+update_setting "browser.startup.homepage" "\"moz-extension://$SIDEBERY_UUID/page.setup/setup.html#snapshots\""
